@@ -42,3 +42,12 @@ jobs:
               sys.exit(1)
           print("HTML structure valid")
           PY
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Tests
+        run: |
+          pip install pytest
+          python -m pytest -q tests
